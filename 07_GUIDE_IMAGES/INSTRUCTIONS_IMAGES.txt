@@ -1,0 +1,123 @@
+LADAPS-RDC — GUIDE DE FOURNITURE DES IMAGES
+================================================
+
+IMPORTANT
+---------
+Le seul visuel reçu à ce stade est le logo officiel transmis pour cette refonte.
+Il a été intégré dans :
+    assets/logo-ladaps.webp
+
+Les autres images ne sont pas inventées. Le site comporte des emplacements prêts
+à être remplis. Ajoute les fichiers demandés dans le dossier "assets" en
+respectant exactement les noms ci-dessous.
+
+CHARTE VISUELLE EXTRAITE DU LOGO
+--------------------------------
+Le logo fourni est un petit fichier raster (96 x 96 pixels). Les couleurs
+ci-dessous sont donc des estimations visuelles et non des valeurs vectorielles
+certifiées :
+
+    Bleu marine dominant : #1B3162
+    Bleu secondaire      : #29487F
+    Vert dominant        : #268D5D
+    Vert clair           : #A9D5B8
+    Fond                  : #FFFFFF
+
+La refonte utilise le bleu marine pour les zones institutionnelles, titres et
+éléments de navigation. Le vert est réservé aux accents, détails, liens actifs
+et repères visuels. Les tons dorés/bronze de l'ancienne version ont été retirés.
+
+LISTE DES IMAGES À FOURNIR
+--------------------------
+
+1) FICHIER : assets/image1.png
+   UTILISATION : photographie principale de l'article de présentation des
+   droits humains et de la participation citoyenne.
+   CONTENU CONSEILLÉ : groupe de personnes lors d'une activité de sensibilisation,
+   formation ou rencontre citoyenne.
+   CADRAGE : paysage, sujet principal visible, environnement d'activité visible.
+   TAILLE CONSEILLÉE : 1600 x 1000 pixels minimum.
+
+2) FICHIER : assets/image2.png
+   UTILISATION : illustration de l'article sur la protection et l'accompagnement
+   psycho-social.
+   CONTENU CONSEILLÉ : activité de formation, information ou accompagnement
+   présentée de manière respectueuse.
+   CADRAGE : paysage, ambiance digne et non sensationnaliste.
+   TAILLE CONSEILLÉE : 1200 x 800 pixels minimum.
+   PRÉCAUTION : ne jamais montrer une personne identifiable en situation de
+   vulnérabilité sans consentement explicite et autorisation de publication.
+
+3) FICHIER : assets/image3.png
+   UTILISATION : illustration de l'article sur la paix et la cohésion sociale.
+   CONTENU CONSEILLÉ : réunion, dialogue, médiation, échange ou concertation
+   entre membres d'une communauté.
+   CADRAGE : paysage, composition montrant les échanges.
+   TAILLE CONSEILLÉE : 1200 x 800 pixels minimum.
+
+4) FICHIER : assets/image4.png
+   UTILISATION : illustration de l'article sur la jeunesse et le développement
+   communautaire durable.
+   CONTENU CONSEILLÉ : jeunes participant à une formation, une activité
+   communautaire ou une initiative locale.
+   CADRAGE : paysage.
+   TAILLE CONSEILLÉE : 1200 x 800 pixels minimum.
+
+5) FICHIER : assets/image5.png
+   UTILISATION : grande photographie du photoreportage dans "Nos activités".
+   CONTENU CONSEILLÉ : vue d'ensemble d'une activité communautaire, d'une
+   rencontre ou d'un atelier de LADAPS-RDC.
+   CADRAGE : paysage large.
+   TAILLE CONSEILLÉE : 1600 x 1100 pixels minimum.
+
+6) FICHIER : assets/image6.png
+   UTILISATION : photographie secondaire du photoreportage.
+   CONTENU CONSEILLÉ : séance de formation, sensibilisation ou échange
+   communautaire.
+   CADRAGE : paysage ou carré.
+   TAILLE CONSEILLÉE : 1200 x 900 pixels minimum.
+
+LOGOS DES PARTENAIRES
+---------------------
+Ne pas télécharger ni ajouter des logos de partenaires sans confirmation de
+la relation institutionnelle et sans autorisation d'utilisation.
+
+Quand LADAPS-RDC aura validé la liste, utiliser les noms suivants :
+    assets/logo-partenaire-01.png
+    assets/logo-partenaire-02.png
+    assets/logo-partenaire-03.png
+    assets/logo-partenaire-04.png
+
+Le site ne présente pour l'instant aucun nom de partenaire comme partenariat
+confirmé. La bannière de logos ne doit être activée qu'après réception de la
+liste validée et des fichiers officiels.
+
+RÈGLES DE QUALITÉ ET DE PROTECTION
+----------------------------------
+- Utiliser des photographies réelles, récentes lorsque la date est indiquée,
+  et autorisées par LADAPS-RDC.
+- Éviter les images génériques, les images générées et les photos prises sur
+  Internet sans licence.
+- Ne pas inventer une activité, une date, un lieu ou un résultat.
+- Ne pas montrer de survivantes, victimes, enfants ou personnes vulnérables
+  de manière identifiable sans consentement et autorisation adaptés.
+- Ne pas ajouter de noms de responsables dans les légendes sans validation.
+- Fournir une légende exacte et une date vérifiée pour chaque reportage réel.
+- Préférer les images nettes, bien éclairées et non excessivement retouchées.
+
+DEVise
+------
+La devise visible sur le logo transmis se lit : "S'entendre pour se soutenir".
+L'ancienne version du site utilisait également une formulation différente
+("Ensemble pour se soutenir"). La présente refonte reprend la formulation
+visible sur le logo. Si le texte statutaire officiel doit primer, demander
+confirmation à LADAPS-RDC avant publication définitive.
+
+COMMENT AJOUTER LES PHOTOS
+--------------------------
+1. Ouvrir le dossier "LADAPS-RDC-Site/assets".
+2. Copier les photographies dans ce dossier.
+3. Renommer chaque photo exactement selon les noms image1.png à image6.png.
+4. Ne pas supprimer "logo-ladaps.webp" ni "favicon.svg".
+5. Actualiser le site dans le navigateur.
+6. Vérifier le cadrage sur ordinateur et téléphone.
