@@ -1,0 +1,14 @@
+DÉPLOIEMENT LADAPS-RDC SUR RENDER
+
+1. Décompresse l’archive.
+2. Envoie le contenu du dossier LADAPS-RDC-Render dans un dépôt GitHub.
+3. Dans Render, crée un nouveau Blueprint et connecte ce dépôt.
+4. Render détecte render.yaml.
+5. Vérifie que le service ladaps-rdc-public publie le dossier site/.
+6. Lance Deploy.
+7. Ouvre l’adresse onrender.com fournie.
+8. Teste un formulaire puis vérifie la table contact_messages dans Supabase.
+
+Aucun compte Resend n’est nécessaire pour enregistrer les formulaires.
+La clé Publishable présente dans site/assets/supabase-config.js est une clé publique.
+Ne mets jamais une clé secrète ou le mot de passe PostgreSQL dans le dossier site/.
