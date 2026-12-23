@@ -1,0 +1,15 @@
+LADAPS-RDC — CONTENU DU DEPOT
+
+site/index.html                  Structure des pages publiques
+site/styles.css                  Charte graphique et mise en page responsive
+site/script.js                   Navigation, articles et formulaires
+site/assets/logo-ladaps.webp     Logo institutionnel
+site/assets/supabase-config.js   Configuration publique Supabase
+site/assets/partners/            Six logos et emblèmes fournis
+site/assets/photos/              Six photographies de terrain
+render.yaml                      Configuration de déploiement Render
+README_RENDER_FR.md              Guide de déploiement
+DEMARRAGE_RAPIDE.txt              Mémo de démarrage
+07_GUIDE_IMAGES/                  Guide des ressources visuelles
+
+Les secrets Supabase et mots de passe PostgreSQL ne sont pas inclus dans le dépôt.
