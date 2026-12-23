@@ -1,0 +1,25 @@
+RESSOURCES VISUELLES INCLUSES DANS LE SITE
+
+Logo :
+- site/assets/logo-ladaps.webp
+
+Logos et emblèmes :
+- site/assets/partners/UNICEF-logo.webp
+- site/assets/partners/UNESCO-logo.webp
+- site/assets/partners/PNUD-logo.webp
+- site/assets/partners/UNOPS-logo.webp
+- site/assets/partners/DDC-Cooperation-suisse-logo.webp
+- site/assets/partners/ONU-embleme.webp
+
+Photographies de terrain :
+- site/assets/photos/terrain-01.webp
+- site/assets/photos/terrain-02.webp
+- site/assets/photos/terrain-03.webp
+- site/assets/photos/terrain-04.webp
+- site/assets/photos/terrain-05.webp
+- site/assets/photos/terrain-06.webp
+
+Les fichiers visuels proviennent de l'archive transmise pour le site. Leur présence dans
+la rubrique Partenaires sert à identifier les logos fournis et ne constitue pas, à elle seule,
+une déclaration publique de partenariat actif. Les légendes des photos décrivent uniquement
+les éléments visibles et n'ajoutent pas de dates, lieux ou noms de projets non communiqués.
