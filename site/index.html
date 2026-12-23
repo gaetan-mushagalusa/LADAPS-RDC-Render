@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1B3162">
+  <meta name="description" content="LADAPS-RDC agit pour la promotion des droits humains, l’accompagnement psycho-social, la paix et le développement communautaire en République démocratique du Congo.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LADAPS-RDC — S’entendre pour se soutenir">
+  <meta property="og:description" content="Droits humains, protection, cohésion sociale et développement communautaire.">
+  <title>LADAPS-RDC — S’entendre pour se soutenir</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="topline"><div class="container topline-inner"><span>Organisation non gouvernementale · République démocratique du Congo</span><a href="mailto:ladapsrdc.ongdh@gmail.com">ladapsrdc.ongdh@gmail.com</a></div></div>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#accueil" aria-label="LADAPS-RDC, accueil">
+        <img class="brand-logo" src="assets/logo-ladaps.webp" alt="Logo LADAPS-RDC" onerror="this.hidden=true">
+        <span class="brand-copy"><strong>LADAPS<span>–RDC</span></strong><small>Ligue d’Actions pour le Droit<br>et l’Accompagnement Psycho-social</small></span>
+      </a>
+      <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="#accueil" data-route="accueil">Accueil</a>
+        <a href="#organisation" data-route="organisation">À propos</a>
+        <a href="#domaines" data-route="domaines">Nos domaines</a>
+        <a href="#approche" data-route="approche">Notre approche</a>
+        <a href="#actualites" data-route="actualites">Nos activités</a>
+        <a href="#partenaires" data-route="partenaires">Partenaires</a>
+        <a href="#ressources" data-route="ressources">Ressources</a>
+        <a class="nav-contact" href="#contact" data-route="contact">Contact <span>↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="view active" data-view="accueil">
+      <section class="hero">
+        <div class="hero-shape shape-one"></div><div class="hero-shape shape-two"></div>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow light"><span></span> Droits humains · Paix · Développement</p>
+            <h1>Agir ensemble.<br><em>Faire grandir</em> la dignité.</h1>
+            <p class="hero-lead">Accompagner les communautés dans la défense des droits humains, la consolidation de la paix et la construction d’un développement durable.</p>
+            <div class="hero-actions"><a class="btn btn-light" href="#organisation">Découvrir LADAPS-RDC <span>↗</span></a><a class="text-link light-link" href="#domaines">Explorer nos domaines <span>→</span></a></div>
+            <div class="hero-note"><span class="note-line"></span><span>« S’entendre pour se soutenir »</span></div>
+          </div>
+          <div class="hero-art" aria-label="Illustration abstraite symbolisant l'action communautaire">
+            <div class="art-ring ring-a"></div><div class="art-ring ring-b"></div>
+            <div class="art-card card-main"><div class="art-monogram">L</div><span>Une action<br>au service de<br><b>la communauté</b></span></div>
+            <div class="art-card card-small"><span class="small-dot"></span><b>Justice</b><small>et dignité</small></div>
+            <div class="art-card card-bottom"><span class="mini-lines"></span><b>Paix durable</b><small>par le dialogue</small></div>
+            <div class="art-sun"></div>
+          </div>
+        </div>
+        <div class="hero-footer"><div class="container hero-footer-inner"><span>BUKAVU · SUD-KIVU · RDC</span><span class="footer-rule"></span><span>Une organisation engagée pour l’action citoyenne</span></div></div>
+      </section>
+      <section class="intro section-pad">
+        <div class="container intro-grid">
+          <div><p class="eyebrow">Qui sommes-nous</p><h2>La dignité humaine<br>au cœur de <em>chaque action.</em></h2></div>
+          <div class="intro-text"><p class="lead">La Ligue d’Actions pour le Droit et l’Accompagnement Psycho-social (LADAPS-RDC) est une organisation non gouvernementale et non lucrative engagée dans la promotion des droits humains, la paix et le développement communautaire.</p><p>Son action vise à renforcer la capacité des communautés à connaître leurs droits, à participer à la vie collective et à construire des réponses pacifiques et durables aux défis qu’elles rencontrent.</p><a class="text-link" href="#organisation">En savoir plus sur l’organisation <span>→</span></a></div>
+        </div>
+      </section>
+      <section class="domains-preview section-pad soft-bg">
+        <div class="container">
+          <div class="section-heading"><div><p class="eyebrow">Nos engagements</p><h2>Six domaines.<br><em>Une même ambition.</em></h2></div><p>Des actions complémentaires pour défendre les droits, renforcer les communautés et favoriser une transformation durable.</p></div>
+          <div class="domain-grid" id="home-domains"></div>
+          <div class="center-action"><a class="btn btn-dark" href="#domaines">Voir tous nos domaines <span>↗</span></a></div>
+        </div>
+      </section>
+      <section class="quote-band"><div class="container quote-inner"><span class="quote-mark">“</span><p>Une communauté informée, mobilisée et solidaire est mieux préparée à défendre ses droits et à construire son avenir.</p><span class="quote-by">L’esprit d’action de LADAPS-RDC</span></div></section>
+      <section class="cta-strip"><div class="container cta-inner"><div><p class="eyebrow light">Construisons des réponses ensemble</p><h2>Le changement durable<br>se construit <em>avec les communautés.</em></h2></div><a class="btn btn-light" href="#contact">Entrer en contact <span>↗</span></a></div></section>
+    </section>
+
+    <section class="view" data-view="organisation">
+      <section class="page-hero"><div class="container"><p class="eyebrow light">L’organisation</p><h1>Une vision commune,<br><em>un engagement durable.</em></h1><p>Comprendre notre identité, notre mission et les objectifs qui guident notre action.</p></div></section>
+      <section class="section-pad"><div class="container about-layout"><div><p class="eyebrow">Notre identité</p><h2>Une organisation<br>ancrée dans <em>l’action.</em></h2></div><div class="prose"><p class="lead">La Ligue d’Actions pour le Droit et l’Accompagnement Psycho-social (LADAPS-RDC) est une organisation non gouvernementale et non lucrative engagée dans la promotion des droits humains, la consolidation de la paix et le développement communautaire.</p><p>Son action associe information, sensibilisation, accompagnement psycho-social, participation citoyenne et soutien aux initiatives locales. Elle vise à renforcer les capacités des personnes et des communautés afin qu’elles puissent mieux connaître leurs droits et prendre part aux décisions qui concernent leur quotidien.</p><p>Sa devise, <strong>« S’entendre pour se soutenir »</strong>, exprime l’importance accordée à l’écoute, à la solidarité et à l’action collective.</p></div></div></section>
+      <section class="vision-mission"><div class="container vm-grid"><article><span class="vm-number">01</span><p class="eyebrow light">Notre mission</p><h2>Accompagner les communautés vers leur potentiel.</h2><p>Favoriser la prise de conscience des droits et des capacités des populations, et encourager leur engagement pacifique contre les inégalités et les antivaleurs.</p></article><article><span class="vm-number">02</span><p class="eyebrow light">Notre vision</p><h2>Une société juste, pacifique et solidaire.</h2><p>Contribuer à une RDC où les droits humains, la paix, la bonne gouvernance et l’égalité sont promus et où les différends se règlent de manière pacifique.</p></article></div></section>
+      <section class="section-pad"><div class="container"><div class="section-heading"><div><p class="eyebrow">Nos objectifs</p><h2>Des objectifs au service<br><em>du bien commun.</em></h2></div><p>Les objectifs de LADAPS-RDC s’articulent autour de l’information, de l’accès aux droits, de la prévention des conflits et de l’accompagnement des personnes et des communautés.</p></div><div class="objective-grid">
+        <div class="objective"><b>01</b><h3>Informer et sensibiliser</h3><p>Faire connaître les droits humains consacrés par les instruments juridiques nationaux et internationaux.</p></div>
+        <div class="objective"><b>02</b><h3>Promouvoir la justice</h3><p>Encourager l’accès aux instances judiciaires et la défense des personnes dont les droits sont menacés.</p></div>
+        <div class="objective"><b>03</b><h3>Renforcer les communautés</h3><p>Contribuer au développement intégré des communautés urbaines et rurales.</p></div>
+        <div class="objective"><b>04</b><h3>Prévenir les conflits</h3><p>Promouvoir la justice réparatrice, la médiation et la gestion pacifique des différends.</p></div>
+        <div class="objective"><b>05</b><h3>Accompagner les personnes</h3><p>Soutenir les victimes et survivants de violences dans leur parcours de protection et de réintégration sociale.</p></div>
+        <div class="objective"><b>06</b><h3>Défendre les droits</h3><p>Appuyer les initiatives de protection des droits et les démarches de plaidoyer auprès des acteurs concernés.</p></div>
+      </div></div></section>
+      <section class="section-pad soft-bg"><div class="container values-layout"><div><p class="eyebrow">Nos repères</p><h2>Des principes qui<br><em>guident notre action.</em></h2></div><div class="values-list"><div><span>01</span><p><b>Dignité humaine</b><small>Reconnaître la valeur et les droits de chaque personne.</small></p></div><div><span>02</span><p><b>Participation citoyenne</b><small>Encourager l’engagement et la responsabilité collective.</small></p></div><div><span>03</span><p><b>Dialogue et non-violence</b><small>Privilégier l’écoute et les solutions pacifiques.</small></p></div><div><span>04</span><p><b>Solidarité communautaire</b><small>Construire des réponses avec les populations concernées.</small></p></div></div></div></section>
+    </section>
+
+    <section class="view" data-view="domaines">
+      <section class="page-hero"><div class="container"><p class="eyebrow light">Nos domaines d’intervention</p><h1>Des réponses concrètes<br><em>aux défis des communautés.</em></h1><p>Six axes complémentaires structurent notre engagement.</p></div></section>
+      <section class="section-pad"><div class="container"><div class="section-heading"><div><p class="eyebrow">Nos six domaines</p><h2>Agir sur les causes,<br><em>renforcer les capacités.</em></h2></div><p>Sélectionnez un domaine pour consulter sa présentation et les types d’actions qui peuvent y être associés.</p></div><div class="domain-grid domain-grid-full" id="all-domains"></div></div></section>
+    </section>
+
+    <section class="view" data-view="detail">
+      <section class="detail-hero"><div class="container"><a class="back-link" href="#domaines">← Tous les domaines</a><p class="eyebrow light" id="detail-kicker">Domaine d’intervention</p><h1 id="detail-title"></h1><p id="detail-intro"></p></div></section>
+      <section class="section-pad"><div class="container detail-layout"><div><p class="eyebrow">Notre contribution</p><h2>Renforcer les réponses<br><em>locales et durables.</em></h2></div><div class="prose"><p id="detail-body" class="lead"></p><h3>Types d’actions possibles</h3><ul id="detail-actions" class="action-list"></ul><p class="detail-note">Ces pistes d’intervention peuvent être adaptées aux besoins exprimés par les communautés et aux réalités de chaque contexte.</p></div></div></section>
+      <section class="soft-bg section-pad"><div class="container detail-bottom"><p class="eyebrow">Une question ou une proposition ?</p><h2>Échangeons autour<br><em>de vos initiatives.</em></h2><a class="btn btn-dark" href="#contact">Contacter LADAPS-RDC <span>↗</span></a></div></section>
+    </section>
+
+    <section class="view" data-view="approche">
+      <section class="page-hero"><div class="container"><p class="eyebrow light">Notre approche</p><h1>S’entendre pour<br><em>se soutenir.</em></h1><p>Une démarche participative qui place les communautés au centre de la réflexion et de l’action.</p></div></section>
+      <section class="section-pad"><div class="container approach-intro"><div><p class="eyebrow">Notre manière d’agir</p><h2>Écouter. Comprendre.<br><em>Agir avec les autres.</em></h2></div><div class="prose"><p class="lead">LADAPS-RDC privilégie une approche de proximité, fondée sur la sensibilisation, la formation, le dialogue, la mobilisation citoyenne et l’accompagnement des personnes et des communautés.</p><p>Cette démarche se traduit notamment par des séances d’information, des formations, des ateliers, des espaces de dialogue et des actions de sensibilisation aux droits humains.</p></div></div></section>
+      <section class="process-band"><div class="container process-grid"><article><span>01</span><h3>Écouter</h3><p>Prendre en compte les réalités, les besoins et les initiatives des communautés.</p></article><article><span>02</span><h3>Informer</h3><p>Partager les connaissances utiles sur les droits, les responsabilités et les mécanismes citoyens.</p></article><article><span>03</span><h3>Mobiliser</h3><p>Créer des espaces de dialogue et encourager la participation de toutes et tous.</p></article><article><span>04</span><h3>Accompagner</h3><p>Soutenir les démarches collectives et les parcours de protection et de réinsertion.</p></article></div></section>
+      <section class="section-pad"><div class="container"><div class="quote-panel"><p class="eyebrow light">Notre devise</p><h2>« S’entendre<br>pour se soutenir. »</h2><p>La solidarité commence par l’écoute et se traduit par l’action.</p></div></div></section>
+    </section>
+
+    <section class="view" data-view="actualites">
+      <section class="page-hero"><div class="container"><p class="eyebrow light">Nos activités · Journal institutionnel</p><h1>La vie des communautés.<br><em>Des actions qui comptent.</em></h1><p>Retrouvez des éclairages sur les droits humains, la protection, la cohésion sociale et le développement communautaire, ainsi qu’un aperçu des ouvrages et des sites présentés en images.</p></div></section>
+      <section class="section-pad editorial-section">
+        <div class="container">
+          <div class="editorial-heading">
+            <div><p class="eyebrow">Le journal de LADAPS-RDC</p><h2>Comprendre les enjeux.<br><em>Partager les engagements.</em></h2></div>
+            <p>Des regards sur les enjeux qui concernent les communautés, les solutions de proximité et l’importance d’une action collective durable.</p>
+          </div>
+          <div id="news-feature" class="news-feature"></div>
+          <div id="news-grid" class="news-grid"></div>
+        </div>
+      </section>
+      <section class="section-pad soft-bg">
+        <div class="container">
+          <div class="section-heading"><div><p class="eyebrow">Photoreportage</p><h2>Le terrain en images.<br><em>Des visages, des échanges, des initiatives.</em></h2></div><p>Des images de terrain qui mettent en lumière des ouvrages communautaires, des visites de sites et des interventions de proximité.</p></div>
+          <div class="field-photo-grid">
+            <figure><img src="assets/photos/terrain-01.jpg" alt="Intervention sur un ouvrage communautaire" loading="lazy"><figcaption>Ouvrage communautaire en béton</figcaption></figure>
+            <figure><img src="assets/photos/terrain-02.jpg" alt="Équipe présente sur un site d’intervention communautaire" loading="lazy"><figcaption>Visite d’un site de terrain</figcaption></figure>
+            <figure><img src="assets/photos/terrain-03.jpg" alt="Observation d’un ouvrage en cours d’aménagement" loading="lazy"><figcaption>Intervention sur un ouvrage de proximité</figcaption></figure>
+            <figure><img src="assets/photos/terrain-04.jpg" alt="Ouvrage communautaire en milieu rural" loading="lazy"><figcaption>Infrastructure communautaire en milieu rural</figcaption></figure>
+            <figure><img src="assets/photos/terrain-05.jpg" alt="Installation d’un ouvrage d’eau et d’assainissement" loading="lazy"><figcaption>Aménagement lié à l’eau et à l’assainissement</figcaption></figure>
+            <figure><img src="assets/photos/terrain-06.jpg" alt="Réservoir communautaire sur un site de terrain" loading="lazy"><figcaption>Réservoir communautaire</figcaption></figure>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="view" data-view="article">
+      <section class="detail-hero article-hero"><div class="container"><a class="back-link" href="#actualites">← Retour à Nos activités</a><p class="eyebrow light" id="article-category">Journal institutionnel</p><h1 id="article-title"></h1><p id="article-lead"></p></div></section>
+      <section class="section-pad"><div class="container article-reading">
+        <figure class="article-reading-image"><img id="article-image" alt=""></figure>
+        <div class="prose article-body" id="article-body"></div>
+      </div></section>
+      <section class="soft-bg section-pad"><div class="container detail-bottom"><p class="eyebrow">Pour aller plus loin</p><h2>Découvrir les domaines<br><em>d’intervention de LADAPS-RDC.</em></h2><a class="btn btn-dark" href="#domaines">Nos domaines d’intervention <span>↗</span></a></div></section>
+    </section>
+
+    <section class="view" data-view="partenaires">
+      <section class="page-hero"><div class="container"><p class="eyebrow light">Partenaires</p><h1>Des collaborations<br><em>au service des communautés.</em></h1><p>Les partenariats et les échanges institutionnels contribuent à soutenir les initiatives menées en faveur des droits humains, de la paix et du développement communautaire.</p></div></section>
+      <section class="section-pad"><div class="container partners-intro">
+        <div><p class="eyebrow">Nos partenaires</p><h2>Avancer ensemble,<br><em>avec des objectifs communs.</em></h2></div>
+        <div class="prose"><p class="lead">La coopération permet de réunir des expériences, des compétences et des moyens complémentaires. Elle favorise le partage des connaissances et soutient les initiatives qui contribuent à la dignité humaine, à la paix et au développement communautaire.</p></div>
+      </div></section>
+      <section class="section-pad soft-bg"><div class="container">
+        <div class="section-heading"><div><p class="eyebrow">Réseau institutionnel</p><h2>Des partenaires<br><em>en mouvement.</em></h2></div><p>Un réseau d’organisations dont les engagements recoupent plusieurs domaines d’intervention de LADAPS-RDC.</p></div>
+        <div class="partner-marquee" role="region" aria-label="Défilement horizontal des logos des partenaires" tabindex="0">
+          <div class="partner-logo-track">
+            <div class="partner-logo-group">
+              <div class="partner-logo-item"><img src="assets/partners/UNICEF-logo.webp" alt="UNICEF"><span>UNICEF</span></div>
+              <div class="partner-logo-item"><img src="assets/partners/UNESCO-logo.jpg" alt="UNESCO"><span>UNESCO</span></div>
+              <div class="partner-logo-item"><img src="assets/partners/PNUD-logo.jpg" alt="PNUD"><span>PNUD</span></div>
+              <div class="partner-logo-item"><img src="assets/partners/UNOPS-logo.png" alt="UNOPS"><span>UNOPS</span></div>
+              <div class="partner-logo-item"><img src="assets/partners/DDC-Cooperation-suisse-logo.png" alt="Coopération suisse"><span>Coopération suisse</span></div>
+              <div class="partner-logo-item"><img src="assets/partners/ONU-embleme.jpg" alt="Nations Unies"><span>Nations Unies</span></div>
+            </div>
+            <div class="partner-logo-group" aria-hidden="true">
+              <div class="partner-logo-item"><img src="assets/partners/UNICEF-logo.webp" alt=""><span>UNICEF</span></div>
+              <div class="partner-logo-item"><img src="assets/partners/UNESCO-logo.jpg" alt=""><span>UNESCO</span></div>
+              <div class="partner-logo-item"><img src="assets/partners/PNUD-logo.jpg" alt=""><span>PNUD</span></div>
+              <div class="partner-logo-item"><img src="assets/partners/UNOPS-logo.png" alt=""><span>UNOPS</span></div>
+              <div class="partner-logo-item"><img src="assets/partners/DDC-Cooperation-suisse-logo.png" alt=""><span>Coopération suisse</span></div>
+              <div class="partner-logo-item"><img src="assets/partners/ONU-embleme.jpg" alt=""><span>Nations Unies</span></div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+    </section>
+
+    <section class="view" data-view="ressources">
+      <section class="page-hero"><div class="container"><p class="eyebrow light">Centre de ressources</p><h1>Connaissances et outils.<br><em>Au service de l’action.</em></h1><p>Un espace destiné aux publications, rapports, documents institutionnels et supports de sensibilisation validés.</p></div></section>
+      <section class="section-pad"><div class="container">
+        <div class="section-heading"><div><p class="eyebrow">Bibliothèque documentaire</p><h2>Des ressources pour<br><em>informer et accompagner.</em></h2></div><p>Cet espace rassemble les publications, rapports et supports utiles à la compréhension des enjeux et à l’accompagnement des actions communautaires.</p></div>
+        <div class="resource-grid">
+          <article class="resource-card"><span>01 · INSTITUTIONNEL</span><h3>Présentation de l’organisation</h3><p>Documents décrivant l’identité, la mission, la vision, les objectifs et les domaines d’intervention.</p><a href="mailto:info@ladapsrdc.org?subject=Demande%20de%20document%20institutionnel">Demander le document ↗</a></article>
+          <article class="resource-card"><span>02 · RAPPORTS</span><h3>Rapports et publications</h3><p>Rapports d’activités, synthèses, études et publications approuvées pour une diffusion publique.</p><a href="mailto:info@ladapsrdc.org?subject=Demande%20de%20rapport">Demander un rapport ↗</a></article>
+          <article class="resource-card"><span>03 · SENSIBILISATION</span><h3>Guides et supports</h3><p>Supports d’information, outils pédagogiques et ressources de sensibilisation accessibles.</p><a href="mailto:info@ladapsrdc.org?subject=Demande%20de%20support">Demander un support ↗</a></article>
+        </div>
+      </div></section>
+    </section>
+
+    <section class="view" data-view="contact">
+      <section class="page-hero"><div class="container"><p class="eyebrow light">Contact</p><h1>Parlons de ce qui<br><em>peut être construit ensemble.</em></h1><p>Pour une question, une proposition ou une prise de contact institutionnelle.</p></div></section>
+      <section class="section-pad"><div class="container contact-grid"><div><p class="eyebrow">Coordonnées</p><h2>Restons<br><em>en relation.</em></h2><div class="contact-items"><a href="mailto:ladapsrdc.ongdh@gmail.com"><small>Courriel principal</small><b>ladapsrdc.ongdh@gmail.com</b><span>↗</span></a><a href="mailto:info@ladapsrdc.org"><small>Courriel institutionnel</small><b>info@ladapsrdc.org</b><span>↗</span></a><a href="tel:+243970647955"><small>Téléphone</small><b>+243 970 647 955</b><span>↗</span></a><a href="tel:+243828284986"><small>Téléphone</small><b>+243 828 284 986</b><span>↗</span></a><div><small>Adresse</small><b>N° 202, avenue Patrice Emery Lumumba<br>Commune d’Ibanda, Bukavu<br>Sud-Kivu, République démocratique du Congo</b></div><div><small>Horaires publiés</small><b>Du lundi au vendredi · 08 h 00 à 17 h 00</b></div></div></div>
+        <div class="contact-card contact-form-card">
+          <p class="eyebrow">Formulaires en ligne</p><h3>Comment pouvons-nous vous aider ?</h3>
+          <div class="form-switcher" role="group" aria-label="Choisir un formulaire">
+            <button type="button" class="form-switch active" data-form-switch="contact" aria-pressed="true">Contact</button>
+            <button type="button" class="form-switch" data-form-switch="partnership" aria-pressed="false">Partenariat</button>
+            <button type="button" class="form-switch" data-form-switch="activity_registration" aria-pressed="false">Inscription</button>
+          </div>
+          <form class="ladaps-form" data-ladaps-form="contact">
+            <label>Nom complet <input name="full_name" autocomplete="name" maxlength="160" required></label>
+            <label>Adresse e-mail <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+            <label>Téléphone <input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+            <label>Objet du message <input name="subject" maxlength="180" required></label>
+            <label>Votre message <textarea name="message" rows="5" minlength="10" maxlength="8000" required></textarea></label>
+            <label>Envoyer à <select name="destination_email" required><option value="info@ladapsrdc.org">info@ladapsrdc.org</option><option value="ladapsrdc.ongdh@gmail.com">ladapsrdc.ongdh@gmail.com</option></select></label>
+            <label class="honeypot" aria-hidden="true">Ne pas remplir <input name="website_check" tabindex="-1" autocomplete="off"></label>
+            <button class="btn btn-dark form-submit" type="submit">Envoyer le message <span>↗</span></button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+          <form class="ladaps-form" data-ladaps-form="partnership" hidden>
+            <label>Nom de l’organisation <input name="organization_name" maxlength="200" required></label>
+            <label>Personne de contact <input name="contact_name" autocomplete="name" maxlength="160" required></label>
+            <label>Adresse e-mail <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+            <label>Téléphone <input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+            <label>Site web <input name="website" type="url" maxlength="500" placeholder="https://"></label>
+            <label>Domaine de collaboration <input name="collaboration_area" maxlength="180" required></label>
+            <label>Présentez votre proposition <textarea name="proposal" rows="5" minlength="10" maxlength="8000" required></textarea></label>
+            <label>Envoyer à <select name="destination_email" required><option value="info@ladapsrdc.org">info@ladapsrdc.org</option><option value="ladapsrdc.ongdh@gmail.com">ladapsrdc.ongdh@gmail.com</option></select></label>
+            <label class="honeypot" aria-hidden="true">Ne pas remplir <input name="website_check" tabindex="-1" autocomplete="off"></label>
+            <button class="btn btn-dark form-submit" type="submit">Envoyer la proposition <span>↗</span></button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+          <form class="ladaps-form" data-ladaps-form="activity_registration" hidden>
+            <label>Activité concernée <input name="activity_name" maxlength="200" required></label>
+            <label>Nom complet <input name="full_name" autocomplete="name" maxlength="160" required></label>
+            <label>Adresse e-mail <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+            <label>Téléphone <input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+            <label>Organisation (facultatif) <input name="organization_name" maxlength="200"></label>
+            <label>Informations complémentaires <textarea name="message" rows="4" maxlength="3000"></textarea></label>
+            <label>Envoyer à <select name="destination_email" required><option value="info@ladapsrdc.org">info@ladapsrdc.org</option><option value="ladapsrdc.ongdh@gmail.com">ladapsrdc.ongdh@gmail.com</option></select></label>
+            <label class="consent-line"><input name="consent_to_contact" type="checkbox" required> J’accepte d’être contacté au sujet de cette inscription.</label>
+            <label class="honeypot" aria-hidden="true">Ne pas remplir <input name="website_check" tabindex="-1" autocomplete="off"></label>
+            <button class="btn btn-dark form-submit" type="submit">Envoyer l’inscription <span>↗</span></button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+          <p class="form-privacy-note">Les informations transmises servent uniquement à examiner votre demande et à vous répondre. Évitez d’inclure des renseignements personnels sensibles dans ce formulaire général.</p>
+        </div></div></section>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-main"><div class="footer-brand"><img class="footer-logo" src="assets/logo-ladaps.webp" alt="Logo LADAPS-RDC"><div class="footer-brand-title">LADAPS<span>–RDC</span></div><p>Ligue d’Actions pour le Droit et l’Accompagnement Psycho-social.</p><small>« S’entendre pour se soutenir »</small></div><div><p class="footer-label">Navigation</p><a href="#organisation">À propos</a><a href="#domaines">Domaines d’intervention</a><a href="#approche">Notre approche</a><a href="#actualites">Nos activités</a><a href="#partenaires">Partenaires</a><a href="#ressources">Ressources</a></div><div><p class="footer-label">Contact</p><a href="mailto:ladapsrdc.ongdh@gmail.com">ladapsrdc.ongdh@gmail.com</a><a href="mailto:info@ladapsrdc.org">info@ladapsrdc.org</a><a href="tel:+243970647955">+243 970 647 955</a><a href="tel:+243828284986">+243 828 284 986</a><p>N° 202, avenue Patrice Emery Lumumba<br>Ibanda, Bukavu · Sud-Kivu, RDC</p></div></div><div class="container footer-bottom"><span>© <span id="year"></span> LADAPS-RDC. Tous droits réservés.</span><span>« S’entendre pour se soutenir »</span></div></footer>
+  <script src="assets/supabase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
