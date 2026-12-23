@@ -19,7 +19,7 @@ const articles = [
       "La durabilité d’une infrastructure repose sur plusieurs éléments : une planification adaptée, une réalisation de qualité, un suivi régulier et une organisation claire pour son entretien. La participation des communautés contribue à identifier les priorités et à préserver les équipements dans le temps.",
       "Le développement communautaire gagne à associer les besoins exprimés sur le terrain, l’accès à l’information et la gestion responsable des ressources. Ces principes favorisent des solutions mieux comprises et plus durables."
     ],
-    image: "assets/photos/terrain-02.jpg",
+    image: "assets/photos/terrain-02.webp",
     imageAlt: "Véhicule et personnes présents sur un site d’intervention communautaire"
   },
   {
@@ -33,7 +33,7 @@ const articles = [
       "La participation des populations aide à définir les priorités, à comprendre les usages et à identifier les responsabilités liées à l’entretien. Elle contribue également à renforcer l’appropriation collective des équipements.",
       "Un ouvrage durable ne se limite pas à sa construction. Il demande un suivi, une attention aux conditions d’utilisation et une organisation qui permette de maintenir le service dans le temps."
     ],
-    image: "assets/photos/terrain-04.jpg",
+    image: "assets/photos/terrain-04.webp",
     imageAlt: "Ouvrage communautaire en béton dans un espace ouvert"
   },
   {
@@ -47,7 +47,7 @@ const articles = [
       "Une visite utile ne se limite pas à constater l’état d’un ouvrage. Elle peut aussi permettre de dialoguer avec les personnes concernées, de clarifier les besoins et de faire remonter les informations nécessaires à la prise de décision.",
       "L’écoute, la participation et la circulation de l’information contribuent à améliorer la qualité des interventions et à renforcer la confiance entre les acteurs impliqués."
     ],
-    image: "assets/photos/terrain-03.jpg",
+    image: "assets/photos/terrain-03.webp",
     imageAlt: "Personne intervenant sur un ouvrage de proximité"
   },
   {
@@ -61,7 +61,7 @@ const articles = [
       "L’organisation locale, la circulation de l’information et la répartition des responsabilités aident à prévenir les dégradations et à identifier rapidement les interventions nécessaires. Ces éléments sont particulièrement importants pour les ouvrages utilisés au quotidien.",
       "La gestion durable des équipements s’inscrit dans une démarche plus large de développement communautaire : renforcer les capacités, encourager la participation et rechercher des solutions adaptées aux ressources disponibles."
     ],
-    image: "assets/photos/terrain-06.jpg",
+    image: "assets/photos/terrain-06.webp",
     imageAlt: "Réservoir communautaire en béton sur un site de terrain"
   }
 ];
