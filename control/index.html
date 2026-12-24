@@ -53,7 +53,7 @@
           <p id="login-feedback" class="feedback" role="status" aria-live="polite"></p>
         </form>
         <div class="login-security"><span class="security-dot"></span><span>Connexion protégée par Supabase Auth</span></div>
-        <p class="login-help">L’accès est accordé uniquement aux comptes auxquels un administrateur a attribué le rôle sécurisé <code>ladaps_admin</code>.</p>
+        <p class="login-help">L’accès est réservé aux comptes auxquels l’administrateur général a attribué le rôle <code>ladaps_admin</code> ou <code>ladaps_manager</code> et les autorisations correspondantes.</p>
       </div>
     </section>
   </main>
@@ -76,7 +76,7 @@
         <a class="public-link" href="https://ladaps-rdc-public-pwvs.onrender.com" target="_blank" rel="noopener noreferrer"><span class="nav-icon">↗</span><span>Voir le site public</span></a>
         <div class="sidebar-profile">
           <div class="profile-avatar" id="profile-avatar">L</div>
-          <div class="profile-copy"><strong id="profile-email">Compte autorisé</strong><small>Administrateur</small></div>
+          <div class="profile-copy"><strong id="profile-email">Compte autorisé</strong><small id="profile-role">Utilisateur autorisé</small></div>
           <button class="icon-button logout-button" id="logout-button" title="Fermer la session" aria-label="Fermer la session">⇥</button>
         </div>
       </div>
