@@ -9,6 +9,17 @@
   "background_color": "#f5f7fa",
   "theme_color": "#1b3162",
   "icons": [
-    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    {
+      "src": "https://ladaps-rdc-public-pwvs.onrender.com/assets/logo-ladaps.webp",
+      "sizes": "any",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
   ]
 }
