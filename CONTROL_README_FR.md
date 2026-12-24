@@ -42,7 +42,9 @@ Une connexion Internet est nécessaire pour charger Supabase JS, les polices et 
 
 L'écran ne propose volontairement **aucune inscription publique**. L'utilisateur doit se connecter avec un compte Supabase Auth préalablement créé et autorisé.
 
-Le contrôle exige exactement :
+Le contrôle reconnaît deux rôles, lus exclusivement depuis `app_metadata` (jamais depuis `user_metadata`, qui peut être modifié par l'utilisateur).
+
+**Administrateur général :**
 
 ```json
 {
@@ -52,7 +54,22 @@ Le contrôle exige exactement :
 }
 ```
 
-Le rôle est lu depuis `app_metadata`, jamais depuis `user_metadata`, car les utilisateurs peuvent modifier leurs propres métadonnées utilisateur. Les règles RLS des tables `contact_messages`, `partnership_requests` et `activity_registrations` vérifient déjà ce rôle pour les opérations SELECT et UPDATE.
+L'administrateur général accède aux trois espaces.
+
+**Responsable de service :**
+
+```json
+{
+  "app_metadata": {
+    "role": "ladaps_manager",
+    "permissions": ["messages", "partnerships", "registrations"]
+  }
+}
+```
+
+Les permissions acceptées sont `messages`, `partnerships` et `registrations`. Elles peuvent être attribuées individuellement ; pour cette configuration, les trois sont activées pour les responsables de service.
+
+La sécurité réelle est appliquée dans PostgreSQL avec RLS. Les responsables ne peuvent consulter que les tables correspondant à leurs permissions et modifier uniquement `status`, `admin_notes` et `updated_at`. Aucun accès INSERT ou DELETE n'est accordé depuis le back-office.
 
 ### Attribution du premier accès
 
@@ -102,3 +119,10 @@ Les listes chargent les 500 demandes les plus récentes de chaque catégorie. Un
 ## Déploiement Render
 
 Le Blueprint racine définit le service `ladaps-rdc-control` avec `staticPublishPath: ./control`. Synchroniser le Blueprint dans Render pour créer le nouveau service. La synchronisation et le déploiement ne confèrent aucun accès administrateur à un utilisateur.
+
+
+## Migration des autorisations des responsables
+
+La migration `supabase/migrations/202612240001_ladaps_manager_permissions.sql` est appliquée au projet Supabase de production. Elle remplace les politiques limitées à l'administrateur par des politiques basées sur le rôle et les permissions du JWT, et limite les colonnes modifiables depuis le back-office.
+
+Pour attribuer un responsable, un administrateur habilité doit créer/inviter son compte Auth puis écrire dans `app_metadata` avec un environnement de confiance côté serveur utilisant la clé secrète Supabase. Ne jamais placer cette clé dans le navigateur, dans le dépôt GitHub ou dans les variables publiques Render. Après changement des métadonnées, le responsable doit ouvrir une nouvelle session pour recevoir un JWT actualisé.
