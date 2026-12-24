@@ -12,7 +12,8 @@
     role: null,
     permissions: [],
     currentUser: null,
-    recovering: false
+    recovering: false,
+    acceptingInvite: new URLSearchParams(window.location.search).get("set-password") === "1"
   };
 
   const sections = {
@@ -530,7 +531,7 @@
     if (password.length < 10 || password !== confirm) { $("#recovery-feedback").textContent = "Vérifiez les deux mots de passe (10 caractères minimum)."; return; }
     const result = await client.auth.updateUser({ password: password });
     $("#recovery-feedback").textContent = result.error ? "Le mot de passe n’a pas pu être modifié." : "Mot de passe modifié. Vous pouvez vous connecter.";
-    if (!result.error) { await client.auth.signOut(); $("#recovery-form").hidden = true; $("#login-form").hidden = false; }
+    if (!result.error) { await client.auth.signOut(); state.recovering = false; state.acceptingInvite = false; history.replaceState({}, "", window.location.pathname); $("#recovery-form").hidden = true; $("#login-form").hidden = false; }
   });
 
   document.addEventListener("click", function (event) {
@@ -583,7 +584,7 @@
     });
 
     client.auth.onAuthStateChange(function (event) {
-      if (event === "PASSWORD_RECOVERY") {
+      if (event === "PASSWORD_RECOVERY" || (event === "SIGNED_IN" && state.acceptingInvite)) {
         state.recovering = true;
         loginScreen.hidden = false;
         appShell.hidden = true;
@@ -602,7 +603,11 @@
       showLogin("Impossible de vérifier la session. Connectez-vous à nouveau.");
       return;
     }
-    if (sessionResult.data.session && !state.recovering) {
+    if (sessionResult.data.session && state.acceptingInvite) {
+      state.recovering = true;
+      loginScreen.hidden = false; appShell.hidden = true; bootScreen.hidden = true;
+      $("#login-form").hidden = true; $("#recovery-form").hidden = false;
+    } else if (sessionResult.data.session && !state.recovering) {
       await authorizeCurrentSession();
     } else {
       showLogin();
