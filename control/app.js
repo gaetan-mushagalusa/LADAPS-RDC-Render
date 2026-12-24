@@ -12,6 +12,7 @@
     role: null,
     permissions: [],
     currentUser: null,
+    analytics: null,
     recovering: false,
     acceptingInvite: new URLSearchParams(window.location.search).get("set-password") === "1"
   };
@@ -194,6 +195,62 @@
     state.records[sectionKey] = result.data || [];
   }
 
+
+  function renderBreakdown(containerId, rows, labelKey) {
+    const container = $("#" + containerId);
+    if (!container) return;
+    if (!rows || !rows.length) {
+      container.innerHTML = '<p class="analytics-empty">Aucune donnée pour le moment.</p>';
+      return;
+    }
+    const max = Math.max.apply(null, rows.map(function (row) { return Number(row.views) || 0; }).concat([1]));
+    container.innerHTML = rows.map(function (row) {
+      const label = String(row[labelKey] || "Inconnu");
+      const value = Number(row.views) || 0;
+      const width = Math.max(2, Math.round(value / max * 100));
+      return '<div class="analytics-row"><div class="analytics-row-label"><span>' + escapeHtml(label) + '</span><strong>' + value.toLocaleString("fr-FR") + '</strong></div><div class="analytics-track"><i style="width:' + width + '%"></i></div></div>';
+    }).join("");
+  }
+
+  function renderAnalytics(data) {
+    state.analytics = data || null;
+    if (!data) return;
+    ["total_views", "unique_browsers", "today_views", "week_views", "month_views"].forEach(function (key) {
+      const map = { total_views:"analytics-total", unique_browsers:"analytics-unique", today_views:"analytics-today", week_views:"analytics-week", month_views:"analytics-month" };
+      const node = $("#" + map[key]);
+      if (node) node.textContent = Number(data[key] || 0).toLocaleString("fr-FR");
+    });
+    const chart = $("#analytics-chart");
+    const days = Array.isArray(data.daily) ? data.daily : [];
+    if (chart) {
+      const max = Math.max.apply(null, days.map(function (item) { return Number(item.views) || 0; }).concat([1]));
+      chart.innerHTML = days.map(function (item) {
+        const value = Number(item.views) || 0;
+        const height = Math.max(3, Math.round(value / max * 100));
+        const date = new Date(item.day + "T12:00:00");
+        const label = new Intl.DateTimeFormat("fr-FR", { day:"2-digit", month:"short" }).format(date);
+        return '<div class="analytics-bar-column" title="' + escapeHtml(label + " : " + value + " visites") + '"><strong>' + value + '</strong><div class="analytics-bar-track"><i style="height:' + height + '%"></i></div><small>' + escapeHtml(label) + '</small></div>';
+      }).join("") || '<p class="analytics-empty">Aucune visite enregistrée.</p>';
+    }
+    renderBreakdown("analytics-pages", data.pages, "page");
+    renderBreakdown("analytics-devices", data.devices, "device");
+    renderBreakdown("analytics-sources", data.sources, "source");
+  }
+
+  async function loadAnalytics() {
+    const section = $("#analytics-section");
+    if (!section) return;
+    section.hidden = state.role !== "ladaps_admin";
+    if (state.role !== "ladaps_admin") return;
+    const result = await client.rpc("get_ladaps_site_analytics");
+    if (result.error) {
+      const chart = $("#analytics-chart");
+      if (chart) chart.innerHTML = '<p class="analytics-empty">Statistiques temporairement indisponibles.</p>';
+      return;
+    }
+    renderAnalytics(result.data || {});
+  }
+
   async function loadAllData() {
     state.loading = true;
     $("#refresh-button").disabled = true;
@@ -202,6 +259,7 @@
       const deniedSections = Object.keys(sections).filter(function (key) { return !hasAccess(key); });
       deniedSections.forEach(function (key) { state.records[key] = []; });
       await Promise.all(allowedSections.map(loadTable));
+      if (state.role === "ladaps_admin") await loadAnalytics();
       updateNavCounts();
       renderOverview();
       if (state.activeView !== "overview") renderRecords();
