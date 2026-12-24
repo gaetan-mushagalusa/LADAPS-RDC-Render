@@ -215,7 +215,7 @@ show(location.hash);
     banner.className="ladaps-analytics-consent";
     banner.setAttribute("role","dialog");
     banner.setAttribute("aria-label","Préférences de mesure d’audience");
-    banner.innerHTML='<div><strong>Mesure de fréquentation</strong><p>Avec votre accord, LADAPS-RDC enregistre des statistiques anonymes de navigation. Aucun e-mail ni adresse IP n’est collecté. Vous pouvez refuser.</p></div><div class="ladaps-consent-actions"><button type="button" data-choice="rejected" class="ladaps-consent-decline">Refuser</button><button type="button" data-choice="accepted" class="ladaps-consent-accept">Accepter</button></div>';
+    banner.innerHTML='<div><strong>Mesure de fréquentation</strong><p>Avec votre accord, LADAPS-RDC enregistre des statistiques de fréquentation avec un identifiant aléatoire pseudonyme. Aucun e-mail ni adresse IP n’est collecté. Vous pouvez refuser.</p></div><div class="ladaps-consent-actions"><button type="button" data-choice="rejected" class="ladaps-consent-decline">Refuser</button><button type="button" data-choice="accepted" class="ladaps-consent-accept">Accepter</button></div>';
     banner.addEventListener("click",event=>{
       const button=event.target.closest("[data-choice]");
       if(!button)return;
