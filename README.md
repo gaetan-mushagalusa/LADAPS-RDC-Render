@@ -1,16 +1,27 @@
-# LADAPS-RDC — Site institutionnel public
+# LADAPS-RDC — Site public et espace de contrôle
 
-Site web institutionnel statique de LADAPS-RDC, préparé pour un déploiement sur Render Static Site. Les formulaires utilisent une Edge Function du projet Supabase LADAPS-RDC.
+Ce dépôt héberge le site institutionnel public de LADAPS-RDC et son premier espace d'administration séparé.
 
-## Déploiement
+## Services Render
 
-Ce dépôt contient `render.yaml`. Dans Render, choisissez **New → Blueprint**, puis connectez ce dépôt. Le service publie le dossier `site/`.
+Le fichier `render.yaml` définit deux sites statiques :
 
-## Architecture
+- **`ladaps-rdc-public`** : dossier `site/`, site institutionnel public.
+- **`ladaps-rdc-control`** : dossier `control/`, espace de contrôle réservé aux comptes autorisés.
 
-- `site/` : pages publiques et ressources web.
-- `render.yaml` : configuration Render.
-- `07_GUIDE_IMAGES/` : documentation interne des ressources visuelles.
-- `README_RENDER_FR.md` : guide détaillé de déploiement.
+Après synchronisation du Blueprint Render, le service de contrôle recevra sa propre URL. Le déploiement du code ne crée pas automatiquement les comptes administrateurs.
 
-La future plateforme administrative sera un projet distinct, connecté au même backend Supabase.
+## Espace de contrôle
+
+La documentation d'installation, de connexion et d'attribution du rôle administrateur se trouve dans [CONTROL_README_FR.md](./CONTROL_README_FR.md).
+
+La première version permet de suivre les messages de contact, les propositions de partenariat et les inscriptions aux activités. Elle ne modifie pas encore les textes des pages publiques, les articles ou les partenaires affichés sur le site : ces contenus sont actuellement intégrés au code du site public.
+
+## Backend Supabase
+
+Projet : `LADAPS-RDC`  
+Référence : `xfzuiedzlhhxzicqhqwm`
+
+Le site public utilise une Edge Function pour recevoir les formulaires. Le panneau de contrôle utilise Supabase Auth et les règles Row Level Security déjà présentes sur les trois tables de demandes.
+
+**Sécurité :** le navigateur ne contient qu'une clé publishable. Aucune clé `secret` ou `service_role` ne doit être ajoutée à `site/` ou `control/`.
