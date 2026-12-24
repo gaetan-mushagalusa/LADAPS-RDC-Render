@@ -73,7 +73,7 @@ La sécurité réelle est appliquée dans PostgreSQL avec RLS. Les responsables 
 
 ### Attribution du premier accès
 
-Au moment de la préparation de cette version, aucun utilisateur du projet ne possède encore le rôle `ladaps_admin`. En conséquence, le panneau reste fermé à tous les comptes tant que ce rôle n'a pas été attribué par une personne habilitée.
+Le panneau reste fermé à tout compte qui ne possède pas explicitement l'un des rôles autorisés et les permissions nécessaires.
 
 Un responsable officiel de LADAPS disposant des droits d'administration Supabase doit :
 
@@ -123,6 +123,6 @@ Le Blueprint racine définit le service `ladaps-rdc-control` avec `staticPublish
 
 ## Migration des autorisations des responsables
 
-La migration `supabase/migrations/202612240001_ladaps_manager_permissions.sql` est appliquée au projet Supabase de production. Elle remplace les politiques limitées à l'administrateur par des politiques basées sur le rôle et les permissions du JWT, et limite les colonnes modifiables depuis le back-office.
+Les migrations `202612240001_ladaps_manager_permissions`, `202612240002_ladaps_remove_legacy_admin_policies` et `202612240003_ladaps_optimize_manager_rls_policies` sont appliquées au projet Supabase de production. Elles mettent en place les permissions par rôle, retirent les anciennes politiques, limitent les colonnes modifiables depuis le back-office et optimisent l'évaluation RLS.
 
 Pour attribuer un responsable, un administrateur habilité doit créer/inviter son compte Auth puis écrire dans `app_metadata` avec un environnement de confiance côté serveur utilisant la clé secrète Supabase. Ne jamais placer cette clé dans le navigateur, dans le dépôt GitHub ou dans les variables publiques Render. Après changement des métadonnées, le responsable doit ouvrir une nouvelle session pour recevoir un JWT actualisé.
