@@ -1,4 +1,4 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.0";
+import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": Deno.env.get("CONTROL_APP_URL") || "https://ladaps-rdc-control.onrender.com",
