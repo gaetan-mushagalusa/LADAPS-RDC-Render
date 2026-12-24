@@ -10,9 +10,9 @@
   "theme_color": "#1b3162",
   "icons": [
     {
-      "src": "https://ladaps-rdc-public-pwvs.onrender.com/assets/logo-ladaps.webp",
+      "src": "./favicon.svg",
       "sizes": "any",
-      "type": "image/webp",
+      "type": "image/svg+xml",
       "purpose": "any"
     },
     {
