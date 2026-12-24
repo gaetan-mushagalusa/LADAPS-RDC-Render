@@ -270,3 +270,12 @@ body { background: var(--paper); color: var(--ink); }
 @media(prefers-reduced-motion:reduce) { .partner-logo-track { animation:none; } .partner-marquee { overflow-x:auto; mask-image:none; } .partner-logo-group[aria-hidden="true"] { display:none; } }
 
 .field-photo-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px;margin:28px 0 22px}.field-photo-grid img{display:block;width:100%;height:230px;object-fit:cover;border-radius:12px;background:#e8edf2}.field-photo-grid img:first-child{height:270px}.domain-icon svg{width:25px;height:25px;display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}@media(max-width:700px){.field-photo-grid{grid-template-columns:1fr 1fr;gap:10px}.field-photo-grid img,.field-photo-grid img:first-child{height:170px}.field-photo-grid img:first-child{grid-column:1/-1;height:210px}}
+
+/* Bandeau de consentement pour les statistiques anonymes */
+.ladaps-analytics-consent{position:fixed;z-index:1000;left:22px;right:22px;bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:22px;max-width:900px;margin:auto;padding:17px 20px;border:1px solid #dce3ec;border-radius:14px;background:#fff;box-shadow:0 14px 44px rgba(16,35,64,.18)}
+.ladaps-analytics-consent strong{display:block;color:#1B3162;font:700 13px Manrope,sans-serif}
+.ladaps-analytics-consent p{margin:5px 0 0;color:#66758a;font-size:11px;line-height:1.55}
+.ladaps-consent-actions{display:flex;flex:none;gap:8px}
+.ladaps-consent-actions button{min-height:38px;padding:0 14px;border:1px solid #dce3ec;border-radius:8px;background:#fff;color:#42516a;font:700 11px "DM Sans",sans-serif;cursor:pointer}
+.ladaps-consent-actions .ladaps-consent-accept{border-color:#1B3162;background:#1B3162;color:#fff}
+@media(max-width:620px){.ladaps-analytics-consent{left:10px;right:10px;bottom:10px;align-items:stretch;flex-direction:column;gap:12px;padding:15px}.ladaps-consent-actions button{flex:1}}
