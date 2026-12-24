@@ -163,6 +163,73 @@ document.getElementById("year").textContent=new Date().getFullYear();
 show(location.hash);
 
 
+/* Mesure de fréquentation anonyme, activée uniquement après consentement. */
+(function initAnonymousAnalytics(){
+  const config = window.LADAPS_SUPABASE_CONFIG || {};
+  if (!config.url || !config.publishableKey) return;
+  const consentKey = "ladaps_analytics_consent";
+  const visitorKey = "ladaps_analytics_visitor";
+  const trackedPrefix = "ladaps_analytics_page_";
+
+  function getConsent(){ try { return localStorage.getItem(consentKey); } catch (_) { return null; } }
+  function setConsent(value){ try { localStorage.setItem(consentKey,value); } catch (_) {} }
+  function getVisitorId(){
+    try {
+      let id = localStorage.getItem(visitorKey);
+      if (!id) {
+        id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==="x"?r:(r&3|8)).toString(16);});
+        localStorage.setItem(visitorKey,id);
+      }
+      return id;
+    } catch (_) { return null; }
+  }
+  function deviceType(){
+    const ua = navigator.userAgent || "";
+    if (/iPad|Tablet/i.test(ua)) return "tablet";
+    if (/Mobi|Android|iPhone/i.test(ua)) return "mobile";
+    return "desktop";
+  }
+  function pagePath(){
+    const route = (location.hash || "#accueil").slice(1).split("?")[0];
+    return "/" + (route || "accueil").replace(/[^a-zA-Z0-9/_-]/g,"").slice(0,150);
+  }
+  async function track(){
+    if (getConsent() !== "accepted") return;
+    const visitorId = getVisitorId();
+    if (!visitorId) return;
+    const path = pagePath();
+    try { if (sessionStorage.getItem(trackedPrefix + path)) return; } catch (_) {}
+    const referrer = document.referrer ? (()=>{try{const host=new URL(document.referrer).hostname;return host && host !== location.hostname ? host : null;}catch(_){return null;}})() : null;
+    try {
+      const response = await fetch(config.url + "/rest/v1/site_analytics_events", {
+        method:"POST",
+        headers:{"Content-Type":"application/json","apikey":config.publishableKey,"Authorization":"Bearer "+config.publishableKey,"Prefer":"return=minimal"},
+        body:JSON.stringify({visitor_id:visitorId,page_path:path,referrer_host:referrer,device_type:deviceType()})
+      });
+      if (response.ok) { try { sessionStorage.setItem(trackedPrefix + path,"1"); } catch (_) {} }
+    } catch (_) {}
+  }
+  function showConsent(){
+    if (getConsent()) return;
+    const banner=document.createElement("aside");
+    banner.className="ladaps-analytics-consent";
+    banner.setAttribute("role","dialog");
+    banner.setAttribute("aria-label","Préférences de mesure d’audience");
+    banner.innerHTML='<div><strong>Mesure de fréquentation</strong><p>Avec votre accord, LADAPS-RDC enregistre des statistiques anonymes de navigation. Aucun e-mail ni adresse IP n’est collecté. Vous pouvez refuser.</p></div><div class="ladaps-consent-actions"><button type="button" data-choice="rejected" class="ladaps-consent-decline">Refuser</button><button type="button" data-choice="accepted" class="ladaps-consent-accept">Accepter</button></div>';
+    banner.addEventListener("click",event=>{
+      const button=event.target.closest("[data-choice]");
+      if(!button)return;
+      setConsent(button.dataset.choice);
+      banner.remove();
+      if(button.dataset.choice==="accepted") track();
+    });
+    document.body.appendChild(banner);
+  }
+  showConsent();
+  if(getConsent()==="accepted") track();
+  window.addEventListener("hashchange",track);
+})();
+
 // Formulaires LADAPS-RDC connectés à la fonction Supabase sécurisée.
 (function initLadapsForms(){
   const config = window.LADAPS_SUPABASE_CONFIG;
