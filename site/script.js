@@ -198,7 +198,7 @@ show(location.hash);
     const visitorId = getVisitorId();
     if (!visitorId) return;
     const path = pagePath();
-    try { if (sessionStorage.getItem(trackedPrefix + path)) return; } catch (_) {}
+    try { const last = Number(sessionStorage.getItem(trackedPrefix + path) || 0); if (Date.now() - last < 30000) return; } catch (_) {}
     const referrer = document.referrer ? (()=>{try{const host=new URL(document.referrer).hostname;return host && host !== location.hostname ? host : null;}catch(_){return null;}})() : null;
     try {
       const response = await fetch(config.url + "/rest/v1/site_analytics_events", {
@@ -206,7 +206,7 @@ show(location.hash);
         headers:{"Content-Type":"application/json","apikey":config.publishableKey,"Authorization":"Bearer "+config.publishableKey,"Prefer":"return=minimal"},
         body:JSON.stringify({visitor_id:visitorId,page_path:path,referrer_host:referrer,device_type:deviceType()})
       });
-      if (response.ok) { try { sessionStorage.setItem(trackedPrefix + path,"1"); } catch (_) {} }
+      if (response.ok) { try { sessionStorage.setItem(trackedPrefix + path,String(Date.now())); } catch (_) {} }
     } catch (_) {}
   }
   function showConsent(){
