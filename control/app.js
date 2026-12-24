@@ -8,7 +8,9 @@
     activeRecord: null,
     search: "",
     statusFilter: "all",
-    loading: false
+    loading: false,
+    role: null,
+    permissions: []
   };
 
   const sections = {
@@ -132,6 +134,7 @@
     appShell.hidden = false;
     $("#profile-email").textContent = user.email || "Compte autorisé";
     $("#profile-avatar").textContent = initials(user.email);
+    $("#profile-role").textContent = state.role === "ladaps_admin" ? "Administrateur général" : "Responsable de service";
     $("#topbar-date").textContent = new Intl.DateTimeFormat("fr-FR", {
       weekday: "short", day: "2-digit", month: "short", year: "numeric"
     }).format(new Date());
@@ -139,9 +142,23 @@
     $("#year-list").textContent = String(new Date().getFullYear());
   }
 
-  function guardAdmin(user) {
-    const role = user && user.app_metadata && user.app_metadata.role;
-    return role === "ladaps_admin";
+  function accessProfile(user) {
+    const metadata = user && user.app_metadata ? user.app_metadata : {};
+    const role = metadata.role || "";
+    if (role === "ladaps_admin") {
+      return { allowed: true, role: role, permissions: Object.keys(sections) };
+    }
+    if (role === "ladaps_manager" && Array.isArray(metadata.permissions)) {
+      const permissions = metadata.permissions.filter(function (permission) {
+        return Object.prototype.hasOwnProperty.call(sections, permission);
+      });
+      return { allowed: permissions.length > 0, role: role, permissions: permissions };
+    }
+    return { allowed: false, role: role, permissions: [] };
+  }
+
+  function hasAccess(sectionKey) {
+    return state.role === "ladaps_admin" || state.permissions.includes(sectionKey);
   }
 
   async function authorizeCurrentSession() {
@@ -151,11 +168,14 @@
       showLogin("Votre session a expiré. Connectez-vous à nouveau.");
       return false;
     }
-    if (!guardAdmin(result.data.user)) {
+    const access = accessProfile(result.data.user);
+    if (!access.allowed) {
       await client.auth.signOut();
-      showLogin("Ce compte ne possède pas le rôle administratif requis. Contactez le responsable habilité de LADAPS-RDC.");
+      showLogin("Ce compte n’a pas encore reçu d’autorisation pour l’espace de contrôle. Contactez l’administrateur général de LADAPS-RDC.");
       return false;
     }
+    state.role = access.role;
+    state.permissions = access.permissions;
     showApp(result.data.user);
     await loadAllData();
     return true;
@@ -172,7 +192,10 @@
     state.loading = true;
     $("#refresh-button").disabled = true;
     try {
-      await Promise.all(["messages", "partnerships", "registrations"].map(loadTable));
+      const allowedSections = Object.keys(sections).filter(hasAccess);
+      const deniedSections = Object.keys(sections).filter(function (key) { return !hasAccess(key); });
+      deniedSections.forEach(function (key) { state.records[key] = []; });
+      await Promise.all(allowedSections.map(loadTable));
       updateNavCounts();
       renderOverview();
       if (state.activeView !== "overview") renderRecords();
@@ -185,7 +208,7 @@
   }
 
   function allRecords() {
-    return ["messages", "partnerships", "registrations"].reduce(function (list, key) {
+    return Object.keys(sections).filter(hasAccess).reduce(function (list, key) {
       const meta = sections[key];
       return list.concat(state.records[key].map(function (record) {
         return Object.assign({ __section: key, __title: meta.title }, record);
@@ -196,9 +219,15 @@
   }
 
   function updateNavCounts() {
-    $("#nav-messages").textContent = String(state.records.messages.length);
-    $("#nav-partnerships").textContent = String(state.records.partnerships.length);
-    $("#nav-registrations").textContent = String(state.records.registrations.length);
+    ["messages", "partnerships", "registrations"].forEach(function (key) {
+      const link = $('.nav-link[data-view="' + key + '"]');
+      const count = $("#nav-" + key);
+      const allowed = hasAccess(key);
+      if (link) link.hidden = !allowed;
+      if (count) count.textContent = String(state.records[key].length);
+    });
+    const messagesShortcut = $('.text-button[data-view="messages"]');
+    if (messagesShortcut) messagesShortcut.hidden = !hasAccess("messages");
   }
 
   function renderOverview() {
@@ -237,6 +266,10 @@
   }
 
   function setActiveView(view) {
+    if (view !== "overview" && !hasAccess(view)) {
+      showToast("Vous ne disposez pas de l’autorisation pour cet espace.", "error");
+      return;
+    }
     state.activeView = view;
     state.search = "";
     state.statusFilter = "all";
@@ -264,6 +297,7 @@
 
   function matchingRecords() {
     const meta = sections[state.activeView];
+    if (!meta || !hasAccess(state.activeView)) return [];
     const query = state.search.trim().toLowerCase();
     return state.records[state.activeView].filter(function (record) {
       const matchesStatus = state.statusFilter === "all" || record.status === state.statusFilter;
@@ -312,7 +346,7 @@
   function openDetail(sectionKey, recordId) {
     const meta = sections[sectionKey];
     const record = state.records[sectionKey].find(function (item) { return item.id === recordId; });
-    if (!record || !meta) return;
+    if (!record || !meta || !hasAccess(sectionKey)) return;
     state.activeRecord = { section: sectionKey, id: recordId };
     const fieldsHtml = meta.fields.map(function (field) {
       const full = Boolean(field[2]);
@@ -359,7 +393,7 @@
 
   async function saveRecord(event) {
     event.preventDefault();
-    if (!state.activeRecord) return;
+    if (!state.activeRecord || !hasAccess(state.activeRecord.section)) return;
     const form = event.currentTarget;
     const submit = $("#save-record", form);
     const sectionKey = state.activeRecord.section;
@@ -394,6 +428,10 @@
 
   function exportCsv() {
     const meta = sections[state.activeView];
+    if (!meta || !hasAccess(state.activeView)) {
+      showToast("Vous ne disposez pas de l’autorisation pour exporter cet espace.", "error");
+      return;
+    }
     const records = matchingRecords();
     if (!meta || !records.length) {
       showToast("Aucune donnée à exporter.", "error");
