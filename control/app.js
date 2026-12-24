@@ -11,7 +11,8 @@
     loading: false,
     role: null,
     permissions: [],
-    currentUser: null
+    currentUser: null,
+    recovering: false
   };
 
   const sections = {
@@ -270,7 +271,8 @@
   }
 
   function setActiveView(view) {
-    if (view !== "overview" && !hasAccess(view)) {
+    if (view === "team" && state.role !== "ladaps_admin") { showToast("Accès réservé à l’administrateur.", "error"); return; }
+    if (view !== "overview" && view !== "team" && !hasAccess(view)) {
       showToast("Vous ne disposez pas de l’autorisation pour cet espace.", "error");
       return;
     }
@@ -281,11 +283,13 @@
       button.classList.toggle("active", button.dataset.view === view);
     });
     $("#view-overview").classList.toggle("active", view === "overview");
-    $("#view-records").classList.toggle("active", view !== "overview");
+    $("#view-records").classList.toggle("active", view !== "overview" && view !== "team");
+    $("#view-team").classList.toggle("active", view === "team");
     $("#sidebar").classList.remove("open");
 
-    const title = view === "overview" ? "Vue d’ensemble" : sections[view].title;
+    const title = view === "overview" ? "Vue d’ensemble" : view === "team" ? "Équipe et accès" : sections[view].title;
     $("#breadcrumb-current").textContent = title;
+    if (view === "team") return;
     if (view !== "overview") {
       const meta = sections[view];
       $("#list-title").textContent = meta.title;
@@ -580,6 +584,7 @@
 
     client.auth.onAuthStateChange(function (event) {
       if (event === "PASSWORD_RECOVERY") {
+        state.recovering = true;
         loginScreen.hidden = false;
         appShell.hidden = true;
         $("#login-form").hidden = true;
@@ -597,7 +602,7 @@
       showLogin("Impossible de vérifier la session. Connectez-vous à nouveau.");
       return;
     }
-    if (sessionResult.data.session) {
+    if (sessionResult.data.session && !state.recovering) {
       await authorizeCurrentSession();
     } else {
       showLogin();
