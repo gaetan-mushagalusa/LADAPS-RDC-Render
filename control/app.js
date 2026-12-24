@@ -136,11 +136,11 @@
     loginScreen.hidden = true;
     appShell.hidden = false;
     state.currentUser = user;
-    $("#profile-email").textContent = user.email || "Compte autorisé";
+    $("#profile-email").textContent = user.app_metadata?.full_name || user.email || "Compte autorisé";
     const teamLink = $(".admin-only[data-view=team]");
     if (teamLink) teamLink.hidden = state.role !== "ladaps_admin";
     $("#profile-avatar").textContent = initials(user.email);
-    $("#profile-role").textContent = state.role === "ladaps_admin" ? "Administrateur général" : "Responsable de service";
+    $("#profile-role").textContent = state.role === "ladaps_admin" ? "Administrateur général" : (user.app_metadata?.position || "Responsable de service");
     $("#topbar-date").textContent = new Intl.DateTimeFormat("fr-FR", {
       weekday: "short", day: "2-digit", month: "short", year: "numeric"
     }).format(new Date());
