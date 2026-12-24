@@ -51,7 +51,9 @@
           <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe" required>
           <button id="login-submit" class="btn btn-primary login-submit" type="submit">Ouvrir ma session <span>↗</span></button>
           <p id="login-feedback" class="feedback" role="status" aria-live="polite"></p>
+          <button id="forgot-password" class="text-button forgot-password" type="button">Mot de passe oublié ?</button>
         </form>
+        <form id="recovery-form" class="login-form recovery-form" hidden><h3>Nouveau mot de passe</h3><label for="recovery-password">Nouveau mot de passe</label><input id="recovery-password" type="password" minlength="10" autocomplete="new-password" required><label for="recovery-confirm">Confirmer le mot de passe</label><input id="recovery-confirm" type="password" minlength="10" autocomplete="new-password" required><button class="btn btn-primary login-submit" type="submit">Enregistrer le mot de passe</button><p id="recovery-feedback" class="feedback" role="status"></p></form>
         <div class="login-security"><span class="security-dot"></span><span>Connexion protégée par Supabase Auth</span></div>
         <p class="login-help">L’accès est réservé aux comptes auxquels l’administrateur général a attribué le rôle <code>ladaps_admin</code> ou <code>ladaps_manager</code> et les autorisations correspondantes.</p>
       </div>
@@ -71,6 +73,7 @@
         <button class="nav-link" data-view="messages"><span class="nav-icon">✉</span><span>Messages</span><span class="nav-count" id="nav-messages">0</span></button>
         <button class="nav-link" data-view="partnerships"><span class="nav-icon">◇</span><span>Partenariats</span><span class="nav-count" id="nav-partnerships">0</span></button>
         <button class="nav-link" data-view="registrations"><span class="nav-icon">▤</span><span>Inscriptions</span><span class="nav-count" id="nav-registrations">0</span></button>
+        <button class="nav-link admin-only" data-view="team" hidden><span class="nav-icon">♙</span><span>Équipe et accès</span></button>
       </nav>
       <div class="sidebar-bottom">
         <a class="public-link" href="https://ladaps-rdc-public-pwvs.onrender.com" target="_blank" rel="noopener noreferrer"><span class="nav-icon">↗</span><span>Voir le site public</span></a>
@@ -93,13 +96,27 @@
       </header>
 
       <div class="content-wrap">
+        <section id="view-team" class="page-view">
+          <div class="page-heading"><div><h1>Équipe et accès</h1></div></div>
+          <section class="panel invite-panel"><div class="panel-heading"><div><h2>Inviter un membre</h2></div></div>
+            <form id="invite-form" class="invite-form">
+              <div class="invite-grid"><div><label for="invite-name">Nom complet</label><input id="invite-name" name="full_name" required maxlength="120" placeholder="Nom et prénom"></div><div><label for="invite-email">Adresse e-mail</label><input id="invite-email" name="email" type="email" required placeholder="nom@organisation.org"></div><div class="invite-wide"><label for="invite-position">Fonction / poste</label><input id="invite-position" name="position" required maxlength="120" placeholder="Ex. : Chargé des finances"></div></div>
+              <fieldset class="permission-fieldset"><legend>Accès autorisés</legend>
+                <label class="permission-option"><input type="checkbox" name="permissions" value="messages"><span>Messages et contacts</span></label>
+                <label class="permission-option"><input type="checkbox" name="permissions" value="partnerships"><span>Partenariats</span></label>
+                <label class="permission-option"><input type="checkbox" name="permissions" value="registrations"><span>Inscriptions aux activités</span></label>
+              </fieldset>
+              <button id="invite-submit" class="btn btn-primary" type="submit">Envoyer l’invitation <span>↗</span></button><p id="invite-feedback" class="feedback" role="status"></p>
+            </form>
+          </section>
+        </section>
         <section id="view-overview" class="page-view active">
           <div class="page-heading">
             <div><p class="eyebrow">TABLEAU DE BORD</p><h1>Vue d’ensemble</h1><p class="muted">Suivez les demandes reçues et les éléments nécessitant une action.</p></div>
             <button class="btn btn-outline" id="refresh-button"><span class="refresh-icon">↻</span> Actualiser</button>
           </div>
           <div class="welcome-strip">
-            <div><span class="welcome-kicker">LADAPS–RDC · ESPACE PRIVÉ</span><h2>Bonjour, bienvenue dans votre espace de contrôle.</h2><p>Les demandes reçues depuis le site public sont centralisées ici.</p></div>
+            <div><span class="welcome-kicker">LADAPS–RDC · ESPACE PRIVÉ</span><h2>Bienvenue sur votre espace LADAPS-RDC.</h2></div>
             <div class="welcome-seal"><span>LR</span><small>ENGAGEMENT<br>COMMUNAUTAIRE</small></div>
           </div>
           <div class="stats-grid">
