@@ -1,7 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 
 const corsHeaders = {
-  "Access-Control-Allow-Origin": Deno.env.get("CONTROL_APP_URL") || "https://ladaps-rdc-control.onrender.com",
+  "Access-Control-Allow-Origin": Deno.env.get("CONTROL_APP_URL") || "null",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Vary": "Origin",
@@ -24,7 +24,8 @@ Deno.serve(async (req) => {
 
   const origin = req.headers.get("origin");
   const controlUrl = Deno.env.get("CONTROL_APP_URL");
-  if (controlUrl && origin && new URL(origin).origin !== new URL(controlUrl).origin) {
+  if (!controlUrl) return json({ error: "URL du panneau de contrôle non configurée." }, 503);
+  if (origin && new URL(origin).origin !== new URL(controlUrl).origin) {
     return json({ error: "Origine non autorisée." }, 403);
   }
 
@@ -65,7 +66,7 @@ Deno.serve(async (req) => {
   const admin = createClient(supabaseUrl, serviceKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
-  const redirectTo = (controlUrl || origin || "").replace(/\/$/, "") + "/?set-password=1";
+  const redirectTo = controlUrl.replace(/\/$/, "") + "/?set-password=1";
   if (!redirectTo.startsWith("https://")) return json({ error: "URL de contrôle HTTPS non configurée." }, 503);
 
   const { data: linkData, error: linkError } = await admin.auth.admin.generateLink({
