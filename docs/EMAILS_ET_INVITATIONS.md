@@ -1,6 +1,7 @@
 # Configuration des e-mails LADAPS-RDC
 
 ## Invitations d'équipe
+Désactiver également l'inscription autonome dans les paramètres du fournisseur Email de Supabase Auth. Les invitations administratives via l'API Admin restent le seul parcours de création de compte de l'interface.
 La fonction `invite-ladaps-user` est réservée au rôle `ladaps_admin`. Elle génère un lien d'invitation Supabase, enregistre le rôle et les permissions dans `app_metadata`, puis envoie un e-mail HTML par Resend.
 
 Secrets à enregistrer dans Supabase Edge Function Secrets (jamais dans GitHub ni dans le navigateur) :
@@ -11,7 +12,7 @@ Secrets à enregistrer dans Supabase Edge Function Secrets (jamais dans GitHub n
 - `LADAPS_ORG_NAME` (facultatif)
 - `LADAPS_LOGO_URL` (facultatif)
 
-Supabase fournit déjà `SUPABASE_URL`, `SUPABASE_ANON_KEY` et `SUPABASE_SERVICE_ROLE_KEY` aux fonctions selon la configuration du projet. Vérifier la disponibilité des variables dans l'environnement du projet avant le déploiement. Ne jamais publier de clé serveur.
+Supabase fournit `SUPABASE_URL`, `SUPABASE_ANON_KEY` et `SUPABASE_SERVICE_ROLE_KEY` aux fonctions hébergées. La fonction utilise la clé serveur uniquement côté Edge Function. Ne jamais publier de clé serveur.
 
 Le domaine d'envoi doit être vérifié chez le fournisseur e-mail. Configurer SPF, DKIM et DMARC selon les instructions de Resend. Remplacer `CONTROL_APP_URL` par l'URL réelle du panneau de contrôle ; ne pas utiliser une URL supposée.
 
