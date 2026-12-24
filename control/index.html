@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12294d">
+  <meta name="description" content="Espace d'administration sécurisé de LADAPS-RDC.">
+  <title>Administration | LADAPS-RDC</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+  <script defer src="./config.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div id="boot-screen" class="boot-screen">
+    <div class="boot-mark">L</div>
+    <span>Initialisation de l’espace sécurisé…</span>
+  </div>
+
+  <main id="login-screen" class="login-screen" hidden>
+    <div class="login-visual">
+      <div class="login-orbit orbit-one"></div>
+      <div class="login-orbit orbit-two"></div>
+      <div class="login-brand">
+        <div class="brand-symbol">L</div>
+        <div><strong>LADAPS<span>–RDC</span></strong><small>Administration institutionnelle</small></div>
+      </div>
+      <div class="login-message">
+        <p class="eyebrow light-eyebrow">ESPACE DE GESTION</p>
+        <h1>Agir avec méthode.<br><em>Suivre avec rigueur.</em></h1>
+        <p>Un espace centralisé pour suivre les sollicitations, les partenariats et les activités de LADAPS-RDC.</p>
+      </div>
+      <div class="login-foot"><span>Confidentialité</span><span>·</span><span>Redevabilité</span><span>·</span><span>Engagement</span></div>
+    </div>
+    <section class="login-panel">
+      <div class="login-panel-inner">
+        <div class="mobile-brand">
+          <div class="brand-symbol">L</div><strong>LADAPS–RDC</strong>
+        </div>
+        <p class="eyebrow">ACCÈS RÉSERVÉ</p>
+        <h2>Connexion</h2>
+        <p class="muted login-intro">Connectez-vous avec le compte professionnel autorisé par LADAPS-RDC.</p>
+        <form id="login-form" class="login-form">
+          <label for="login-email">Adresse e-mail</label>
+          <input id="login-email" name="email" type="email" autocomplete="username" placeholder="nom@organisation.org" required>
+          <label for="login-password">Mot de passe</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe" required>
+          <button id="login-submit" class="btn btn-primary login-submit" type="submit">Ouvrir ma session <span>↗</span></button>
+          <p id="login-feedback" class="feedback" role="status" aria-live="polite"></p>
+        </form>
+        <div class="login-security"><span class="security-dot"></span><span>Connexion protégée par Supabase Auth</span></div>
+        <p class="login-help">L’accès est accordé uniquement aux comptes auxquels un administrateur a attribué le rôle sécurisé <code>ladaps_admin</code>.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="app-shell" class="app-shell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="sidebar-brand" href="#" data-view="overview" aria-label="LADAPS-RDC, tableau de bord">
+        <div class="brand-symbol">L</div>
+        <div class="sidebar-brand-copy"><strong>LADAPS<span>–RDC</span></strong><small>ESPACE DE CONTRÔLE</small></div>
+      </a>
+      <div class="sidebar-divider"></div>
+      <p class="nav-caption">ESPACE DE TRAVAIL</p>
+      <nav class="side-nav" aria-label="Navigation d’administration">
+        <button class="nav-link active" data-view="overview"><span class="nav-icon">◫</span><span>Vue d’ensemble</span></button>
+        <button class="nav-link" data-view="messages"><span class="nav-icon">✉</span><span>Messages</span><span class="nav-count" id="nav-messages">0</span></button>
+        <button class="nav-link" data-view="partnerships"><span class="nav-icon">◇</span><span>Partenariats</span><span class="nav-count" id="nav-partnerships">0</span></button>
+        <button class="nav-link" data-view="registrations"><span class="nav-icon">▤</span><span>Inscriptions</span><span class="nav-count" id="nav-registrations">0</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <a class="public-link" href="https://ladaps-rdc-public-pwvs.onrender.com" target="_blank" rel="noopener noreferrer"><span class="nav-icon">↗</span><span>Voir le site public</span></a>
+        <div class="sidebar-profile">
+          <div class="profile-avatar" id="profile-avatar">L</div>
+          <div class="profile-copy"><strong id="profile-email">Compte autorisé</strong><small>Administrateur</small></div>
+          <button class="icon-button logout-button" id="logout-button" title="Fermer la session" aria-label="Fermer la session">⇥</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button id="mobile-menu" class="icon-button mobile-menu" aria-label="Ouvrir la navigation">☰</button>
+        <div class="breadcrumb"><span>Administration</span><span class="breadcrumb-separator">/</span><strong id="breadcrumb-current">Vue d’ensemble</strong></div>
+        <div class="topbar-right">
+          <span class="secure-pill"><span class="security-dot"></span> Session sécurisée</span>
+          <div class="topbar-date" id="topbar-date"></div>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section id="view-overview" class="page-view active">
+          <div class="page-heading">
+            <div><p class="eyebrow">TABLEAU DE BORD</p><h1>Vue d’ensemble</h1><p class="muted">Suivez les demandes reçues et les éléments nécessitant une action.</p></div>
+            <button class="btn btn-outline" id="refresh-button"><span class="refresh-icon">↻</span> Actualiser</button>
+          </div>
+          <div class="welcome-strip">
+            <div><span class="welcome-kicker">LADAPS–RDC · ESPACE PRIVÉ</span><h2>Bonjour, bienvenue dans votre espace de contrôle.</h2><p>Les demandes reçues depuis le site public sont centralisées ici.</p></div>
+            <div class="welcome-seal"><span>LR</span><small>ENGAGEMENT<br>COMMUNAUTAIRE</small></div>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span class="stat-label">Messages reçus</span><span class="stat-icon">✉</span></div><strong class="stat-number" id="stat-messages">—</strong><span class="stat-foot">Formulaire de contact</span></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-label">Partenariats</span><span class="stat-icon">◇</span></div><strong class="stat-number" id="stat-partnerships">—</strong><span class="stat-foot">Propositions reçues</span></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-label">Inscriptions</span><span class="stat-icon">▤</span></div><strong class="stat-number" id="stat-registrations">—</strong><span class="stat-foot">Demandes d’activités</span></article>
+            <article class="stat-card stat-card-highlight"><div class="stat-top"><span class="stat-label">À traiter</span><span class="stat-icon">!</span></div><strong class="stat-number" id="stat-new">—</strong><span class="stat-foot">Demandes au statut « nouveau »</span></article>
+          </div>
+          <div class="overview-grid">
+            <section class="panel recent-panel">
+              <div class="panel-heading"><div><p class="eyebrow">ACTIVITÉ RÉCENTE</p><h2>Dernières demandes</h2></div><button class="text-button" data-view="messages">Voir les messages ↗</button></div>
+              <div id="recent-list" class="recent-list"><div class="skeleton-line"></div><div class="skeleton-line"></div><div class="skeleton-line"></div></div>
+            </section>
+            <section class="panel actions-panel">
+              <div class="panel-heading"><div><p class="eyebrow">SUIVI</p><h2>État du traitement</h2></div></div>
+              <div class="status-summary">
+                <div class="status-summary-row"><span class="status-dot status-new"></span><span>Nouveaux</span><strong id="summary-new">0</strong></div>
+                <div class="status-summary-row"><span class="status-dot status-progress"></span><span>En cours</span><strong id="summary-progress">0</strong></div>
+                <div class="status-summary-row"><span class="status-dot status-done"></span><span>Clôturés / confirmés</span><strong id="summary-done">0</strong></div>
+              </div>
+              <div class="panel-note"><span class="note-symbol">i</span><p>Les dossiers restent enregistrés dans Supabase. Leur statut et les notes internes sont modifiables depuis chaque fiche.</p></div>
+            </section>
+          </div>
+          <div class="footer-note"><span>© <span id="year"></span> LADAPS-RDC</span><span>Accès limité aux personnes habilitées.</span></div>
+        </section>
+
+        <section id="view-records" class="page-view">
+          <div class="page-heading">
+            <div><p class="eyebrow" id="list-eyebrow">GESTION DES DEMANDES</p><h1 id="list-title">Messages</h1><p class="muted" id="list-description">Consultez et suivez les demandes reçues via le site public.</p></div>
+            <button class="btn btn-outline" id="export-button">↓ Exporter CSV</button>
+          </div>
+          <section class="panel records-panel">
+            <div class="records-toolbar">
+              <div class="search-box"><span>⌕</span><input id="search-records" type="search" placeholder="Rechercher un nom, un e-mail, un sujet…" autocomplete="off"></div>
+              <select id="status-filter" class="status-filter" aria-label="Filtrer par statut">
+                <option value="all">Tous les statuts</option>
+                <option value="new">Nouveaux</option>
+                <option value="read">Lus</option>
+                <option value="in_progress">En cours</option>
+                <option value="closed">Clôturés</option>
+                <option value="confirmed">Confirmés</option>
+                <option value="cancelled">Annulés</option>
+                <option value="spam">Indésirables</option>
+              </select>
+            </div>
+            <div id="records-table-wrap" class="table-wrap"></div>
+            <div class="records-foot"><span id="records-count">0 demande</span><span>Les données affichées sont protégées par les règles d’accès Supabase.</span></div>
+          </section>
+          <div class="footer-note"><span>© <span id="year-list"></span> LADAPS-RDC</span><span>Traitez les informations avec confidentialité.</span></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="detail-backdrop" class="detail-backdrop" hidden></div>
+  <aside id="detail-panel" class="detail-panel" aria-label="Détail de la demande" aria-hidden="true"></aside>
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+</body>
+</html>
