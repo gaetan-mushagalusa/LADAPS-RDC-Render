@@ -1,0 +1,25 @@
+{
+  "name": "LADAPS-RDC — Espace de contrôle",
+  "short_name": "LADAPS-RDC",
+  "description": "Espace professionnel sécurisé de LADAPS-RDC.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fa",
+  "theme_color": "#1b3162",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

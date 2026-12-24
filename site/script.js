@@ -71,8 +71,20 @@ const views=[...document.querySelectorAll(".view")];
 const nav=[...document.querySelectorAll("[data-route]")];
 const menu=document.querySelector(".menu-toggle"), navBox=document.querySelector(".main-nav");
 
+function domainIcon(id) {
+  const paths = {
+    gouvernance: `<path d="M3 10h18M5 10v9m4-9v9m6-9v9m4-9v9M3 21h18M12 3 3 8h18L12 3z"/>`,
+    vbg: `<path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.7A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11z"/>`,
+    psychosocial: `<path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.7A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11z"/><path d="M8 12h8m-4-4v8"/>`,
+    paix: `<circle cx="12" cy="12" r="9"/><path d="M7 12h10M12 7v10"/>`,
+    jeunesse: `<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5m1-9 2 2 4-5"/>`,
+    environnement: `<path d="M20 4c-8 0-14 3-14 10a6 6 0 0 0 6 6c7 0 8-8 8-16z"/><path d="M4 21c3-5 6-8 12-11"/>`
+  };
+  return `<svg viewBox="0 0 24 24" aria-hidden="true">${paths[id] || '<circle cx="12" cy="12" r="9"/>'}</svg>`;
+}
+
 function card(d){
-  return `<a class="domain-card" href="#domaine/${d.id}"><span class="domain-no">${d.n} / 06</span><span class="domain-icon">${d.icon}</span><h3>${d.title}</h3><p>${d.short}</p><span class="domain-arrow">↗</span></a>`;
+  return `<a class="domain-card" href="#domaine/${d.id}"><span class="domain-no">${d.n} / 06</span><span class="domain-icon">${domainIcon(d.id)}</span><h3>${d.title}</h3><p>${d.short}</p><span class="domain-arrow">↗</span></a>`;
 }
 function imageBlock(article, extraClass=""){
   return `<div class="blog-image ${extraClass}">

@@ -10,7 +10,10 @@
     statusFilter: "all",
     loading: false,
     role: null,
-    permissions: []
+    permissions: [],
+    currentUser: null,
+    recovering: false,
+    acceptingInvite: new URLSearchParams(window.location.search).get("set-password") === "1"
   };
 
   const sections = {
@@ -132,9 +135,12 @@
     bootScreen.hidden = true;
     loginScreen.hidden = true;
     appShell.hidden = false;
-    $("#profile-email").textContent = user.email || "Compte autorisé";
+    state.currentUser = user;
+    $("#profile-email").textContent = user.app_metadata?.full_name || user.email || "Compte autorisé";
+    const teamLink = $(".admin-only[data-view=team]");
+    if (teamLink) teamLink.hidden = state.role !== "ladaps_admin";
     $("#profile-avatar").textContent = initials(user.email);
-    $("#profile-role").textContent = state.role === "ladaps_admin" ? "Administrateur général" : "Responsable de service";
+    $("#profile-role").textContent = state.role === "ladaps_admin" ? "Administrateur général" : (user.app_metadata?.position || "Responsable de service");
     $("#topbar-date").textContent = new Intl.DateTimeFormat("fr-FR", {
       weekday: "short", day: "2-digit", month: "short", year: "numeric"
     }).format(new Date());
@@ -266,7 +272,8 @@
   }
 
   function setActiveView(view) {
-    if (view !== "overview" && !hasAccess(view)) {
+    if (view === "team" && state.role !== "ladaps_admin") { showToast("Accès réservé à l’administrateur.", "error"); return; }
+    if (view !== "overview" && view !== "team" && !hasAccess(view)) {
       showToast("Vous ne disposez pas de l’autorisation pour cet espace.", "error");
       return;
     }
@@ -277,11 +284,13 @@
       button.classList.toggle("active", button.dataset.view === view);
     });
     $("#view-overview").classList.toggle("active", view === "overview");
-    $("#view-records").classList.toggle("active", view !== "overview");
+    $("#view-records").classList.toggle("active", view !== "overview" && view !== "team");
+    $("#view-team").classList.toggle("active", view === "team");
     $("#sidebar").classList.remove("open");
 
-    const title = view === "overview" ? "Vue d’ensemble" : sections[view].title;
+    const title = view === "overview" ? "Vue d’ensemble" : view === "team" ? "Équipe et accès" : sections[view].title;
     $("#breadcrumb-current").textContent = title;
+    if (view === "team") return;
     if (view !== "overview") {
       const meta = sections[view];
       $("#list-title").textContent = meta.title;
@@ -487,11 +496,50 @@
     loginSubmit.innerHTML = 'Ouvrir ma session <span>↗</span>';
   });
 
+
+  const inviteForm = $("#invite-form");
+  if (inviteForm) inviteForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    if (state.role !== "ladaps_admin") return;
+    const permissions = Array.from(inviteForm.querySelectorAll('input[name="permissions"]:checked')).map(function (input) { return input.value; });
+    if (!permissions.length) { $("#invite-feedback").textContent = "Sélectionnez au moins un accès."; return; }
+    const submit = $("#invite-submit"); submit.disabled = true; $("#invite-feedback").textContent = "";
+    try {
+      const payload = { full_name: $("#invite-name").value.trim(), email: $("#invite-email").value.trim(), position: $("#invite-position").value.trim(), permissions: permissions };
+      const result = await client.functions.invoke("invite-ladaps-user", { body: payload });
+      if (result.error) throw result.error;
+      $("#invite-feedback").textContent = "Invitation envoyée.";
+      $("#invite-feedback").className = "feedback success";
+      inviteForm.reset();
+    } catch (error) {
+      $("#invite-feedback").textContent = error.message || "Impossible d’envoyer l’invitation.";
+    } finally { submit.disabled = false; }
+  });
+
+  $("#forgot-password").addEventListener("click", async function () {
+    const email = $("#login-email").value.trim();
+    if (!email) { setLoginFeedback("Saisissez votre adresse e-mail."); return; }
+    const button = $("#forgot-password"); button.disabled = true;
+    const result = await client.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + window.location.pathname });
+    setLoginFeedback(result.error ? "Impossible d’envoyer le lien. Vérifiez l’adresse puis réessayez." : "Si cette adresse correspond à un compte, un e-mail de réinitialisation sera envoyé.", result.error ? "error" : "success");
+    button.disabled = false;
+  });
+
+  $("#recovery-form").addEventListener("submit", async function (event) {
+    event.preventDefault();
+    const password = $("#recovery-password").value, confirm = $("#recovery-confirm").value;
+    if (password.length < 10 || password !== confirm) { $("#recovery-feedback").textContent = "Vérifiez les deux mots de passe (10 caractères minimum)."; return; }
+    const result = await client.auth.updateUser({ password: password });
+    $("#recovery-feedback").textContent = result.error ? "Le mot de passe n’a pas pu être modifié." : "Mot de passe modifié. Vous pouvez vous connecter.";
+    if (!result.error) { await client.auth.signOut(); state.recovering = false; state.acceptingInvite = false; history.replaceState({}, "", window.location.pathname); $("#recovery-form").hidden = true; $("#login-form").hidden = false; }
+  });
+
   document.addEventListener("click", function (event) {
     const nav = event.target.closest("[data-view]");
     if (nav) {
       const view = nav.dataset.view;
-      if (view === "overview" || sections[view]) setActiveView(view);
+      if (view === "team" && state.role === "ladaps_admin") setActiveView(view);
+      else if (view === "overview" || sections[view]) setActiveView(view);
       return;
     }
     const row = event.target.closest("[data-record-id]");
@@ -532,10 +580,18 @@
       return;
     }
     client = window.supabase.createClient(config.supabaseUrl, config.publishableKey, {
-      auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: false }
+      auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
     });
 
     client.auth.onAuthStateChange(function (event) {
+      if (event === "PASSWORD_RECOVERY" || (event === "SIGNED_IN" && state.acceptingInvite)) {
+        state.recovering = true;
+        loginScreen.hidden = false;
+        appShell.hidden = true;
+        $("#login-form").hidden = true;
+        $("#recovery-form").hidden = false;
+        bootScreen.hidden = true;
+      }
       if (event === "SIGNED_OUT") {
         closeDetail();
         showLogin("Session fermée.");
@@ -547,7 +603,11 @@
       showLogin("Impossible de vérifier la session. Connectez-vous à nouveau.");
       return;
     }
-    if (sessionResult.data.session) {
+    if (sessionResult.data.session && state.acceptingInvite) {
+      state.recovering = true;
+      loginScreen.hidden = false; appShell.hidden = true; bootScreen.hidden = true;
+      $("#login-form").hidden = true; $("#recovery-form").hidden = false;
+    } else if (sessionResult.data.session && !state.recovering) {
       await authorizeCurrentSession();
     } else {
       showLogin();
