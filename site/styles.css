@@ -279,3 +279,26 @@ body { background: var(--paper); color: var(--ink); }
 .ladaps-consent-actions button{min-height:38px;padding:0 14px;border:1px solid #dce3ec;border-radius:8px;background:#fff;color:#42516a;font:700 11px "DM Sans",sans-serif;cursor:pointer}
 .ladaps-consent-actions .ladaps-consent-accept{border-color:#1B3162;background:#1B3162;color:#fff}
 @media(max-width:620px){.ladaps-analytics-consent{left:10px;right:10px;bottom:10px;align-items:stretch;flex-direction:column;gap:12px;padding:15px}.ladaps-consent-actions button{flex:1}}
+
+
+/* Raffinement visuel — identité du sceau officiel LADAPS-RDC */
+:root{
+  --brand-blue:#123477;--brand-blue-deep:#08265f;--brand-blue-soft:#2451a0;
+  --brand-green:#138b36;--brand-green-deep:#08752a;--brand-green-pale:#eaf7ed;
+  --paper:#fbfcff;--ink:#15284b;--soft:#f0f5fa;--line:#dce5ef;
+}
+.site-header{background:rgba(251,252,255,.97);box-shadow:0 8px 28px rgba(8,38,95,.045)}
+.brand-logo{width:68px;height:68px;object-fit:contain;filter:drop-shadow(0 3px 7px rgba(8,38,95,.10))}
+.hero{background:linear-gradient(120deg,#08265f 0%,#123477 62%,#174b8c 100%)}
+.hero:before{background:radial-gradient(circle at 78% 42%,rgba(19,139,54,.25),transparent 35%),linear-gradient(115deg,transparent 40%,rgba(255,255,255,.035) 40.1%,transparent 40.4%)}
+.hero h1 em,.page-hero h1 em,.detail-hero h1 em{color:#a9d5b8}
+.btn-dark,.main-nav .nav-contact{background:#138b36}
+.btn-dark:hover,.main-nav .nav-contact:hover{background:#08752a}
+.text-link,.domain-card .domain-no,.domain-card .domain-arrow,.values-list>div>span{color:#138b36}
+.domain-card:hover{border-color:#79bd8c;box-shadow:0 18px 40px rgba(8,38,95,.09)}
+.soft-bg,.quote-band,.process-band{background:#f0f5fa}
+.cta-strip,.vision-mission,.quote-panel,.site-footer{background:#08265f}
+.footer-brand-title{color:#fff}
+.contact-card{background:#edf6ef}
+.ladaps-analytics-consent .ladaps-consent-accept{background:#138b36;border-color:#138b36}
+@media(max-width:720px){.brand-logo{width:52px;height:52px}}
